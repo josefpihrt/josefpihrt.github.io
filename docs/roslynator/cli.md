@@ -12,6 +12,7 @@ Run `roslynator --help` to see a list of available [commands](./cli/category/com
 
 ## Requirements
 
+- Version `1.1.0` or higher requires .NET SDK 10 or 11 and targets Roslyn 5.13.
 - Version `1.0.0` or higher requires .NET SDK 8, 9 or 10 and targets Roslyn 5.0.
 - Version `0.11.0` or higher requires .NET SDK 8, 9 or 10.
 - Version `0.10.0` or higher requires .NET SDK 8 or 9.

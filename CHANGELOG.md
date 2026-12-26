@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.37] - 2026-12-26
+
+### Changed
+
+- Update Roslynator to `5.1.1`
+- Update Roslynator CLI to `1.1.0`
+- Update .NET SDK requirements of Roslynator CLI
+
 ## [0.4.36] - 2026-12-13
 
 ### Changed
