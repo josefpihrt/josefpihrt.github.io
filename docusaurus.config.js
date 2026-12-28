@@ -65,6 +65,30 @@ const config = {
     ],
   ],
 
+  plugins: [
+    [
+      '@docusaurus/plugin-client-redirects',
+      /** @type {import('@docusaurus/plugin-client-redirects').Options} */
+      ({
+        // Released versions of Roslynator CLI open the original URLs ('roslynator help find-symbol')
+        redirects: [
+          {
+            from: '/docs/roslynator/cli/commands/find-symbol',
+            to: '/docs/roslynator/cli/commands/symbol-find',
+          },
+          {
+            from: '/docs/roslynator/cli/commands/list-symbols',
+            to: '/docs/roslynator/cli/commands/symbol-list',
+          },
+          {
+            from: '/docs/roslynator/cli/commands/rename-symbol',
+            to: '/docs/roslynator/cli/commands/symbol-rename',
+          },
+        ],
+      }),
+    ],
+  ],
+
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
