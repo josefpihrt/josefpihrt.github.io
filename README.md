@@ -7,7 +7,7 @@ Documentation for the following projects:
 - [Orang](https://github.com/josefpihrt/orang)
 - [Snippetica](https://github.com/josefpihrt/snippetica)
 
-This website is built using [Docusaurus 2](https://docusaurus.io/), a modern static website generator.
+This website is built using [Docusaurus 3](https://docusaurus.io/), a modern static website generator.
 
 ## Generate Documentation
 

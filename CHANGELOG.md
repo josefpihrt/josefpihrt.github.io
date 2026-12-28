@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Update contributor guides to use `changelog_unreleased` folder
 - Replace obsolete analyzer and deprecated Orang option in examples
 - Update site description
+- Update Docusaurus to `3.10.2`
+- Require Node.js 20 or newer
 
 ### Removed
 
