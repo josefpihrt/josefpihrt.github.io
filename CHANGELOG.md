@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Update Roslynator to `5.2.0`
+- Update Roslynator CLI to `2.0.0`
 - Use the new names of Roslynator CLI commands: `symbol find`, `symbol list` and `symbol rename`
 
 ## [0.4.38] - 2026-12-28

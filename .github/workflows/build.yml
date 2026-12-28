@@ -13,8 +13,9 @@ env:
   WarningsNotAsErrors: 1573,1591
   RunCodeAnalysis: false
 
+  # TODO: Change to v5.2.0 when it is released
   RoslynatorRef: v5.1.1
-  # TODO: Change to the tag of the CLI release that contains 'symbol' commands
+  # TODO: Change to cli-v2.0.0 when it is released
   RoslynatorCliRef: symbol-commands
   DotMarkdownRef: v0.3.0
   OrangRef: fix/generator-net
