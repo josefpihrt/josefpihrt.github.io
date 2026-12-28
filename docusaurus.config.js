@@ -1,8 +1,7 @@
 // @ts-check
 // Note: type annotations allow type checking and IDEs autocompletion
 
-const lightCodeTheme = require('prism-react-renderer/themes/github');
-const darkCodeTheme = require('prism-react-renderer/themes/dracula');
+const {themes: prismThemes} = require('prism-react-renderer');
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -22,7 +21,24 @@ const config = {
   // projectName: 'Roslynator', // Usually your repo name.
 
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
+  // The check only knows anchors of headings, so it reports thousands of links to
+  // the raw <a id="..."> elements of the generated .NET API reference.
+  onBrokenAnchors: 'ignore',
+
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
+  },
+
+  future: {
+    // Build with Rspack, SWC and Lightning CSS
+    faster: true,
+    v4: {
+      // Required by the static site generation worker threads of 'faster'
+      removeLegacyPostBuildHeadAttribute: true,
+    },
+  },
 
   // Even if you don't use internalization, you can use this field to set useful
   // metadata like html lang. For example, if your site is Chinese, you may want
@@ -41,6 +57,7 @@ const config = {
           routeBasePath: '/docs/',
           sidebarPath: require.resolve('./sidebars.js'),
         },
+        blog: false,
         theme: {
           customCss: require.resolve('./src/css/custom.css'),
         },
@@ -139,8 +156,8 @@ const config = {
         copyright: `Copyright © 2022-${new Date().getFullYear()} Josef Pihrt. Built with Docusaurus.`,
       },
       prism: {
-        theme: lightCodeTheme,
-        darkTheme: darkCodeTheme,
+        theme: prismThemes.github,
+        darkTheme: prismThemes.dracula,
 
         // languages supported by default (https://github.com/FormidableLabs/prism-react-renderer/blob/30a01dcfb3db66f0bfa3b7815e3652b1a3828927/packages/generate-prism-languages/index.ts#L10-L23)
         // cpp
