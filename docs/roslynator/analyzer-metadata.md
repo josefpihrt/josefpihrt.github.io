@@ -81,22 +81,51 @@ Analyzer metadata is stored in [Analyzers.xml](https://github.com/dotnet/roslyna
 ### Metadata
 
 ```xml title="Analyzers.xml"
-<Analyzer Identifier="UseImplicitOrExplicitObjectCreation">
+<Analyzer>
   <Id>RCS1250</Id>
-  <Title>Use implicit/explicit object creation.</Title>
-  <MessageFormat>Use {0} object creation.</MessageFormat>
+  <Identifier>UseImplicitOrExplicitObjectCreation</Identifier>
+  <Title>Use implicit/explicit object creation</Title>
+  <MessageFormat>{0}</MessageFormat>
   <DefaultSeverity>Info</DefaultSeverity>
   <IsEnabledByDefault>false</IsEnabledByDefault>
   <MinLanguageVersion>9.0</MinLanguageVersion>
   <Samples>
     <Sample>
-      <Before><![CDATA[private string _value = new string(' ', 1)]]></Before>
-      <After><![CDATA[private string _value = new(' ', 1)]]></After>
+      <ConfigOptions>
+        <Option Key="object_creation_type_style" Value="implicit" />
+      </ConfigOptions>
+      <Before><![CDATA[private string _value = new string(' ', 1);]]></Before>
+      <After><![CDATA[private string _value = new(' ', 1);]]></After>
+    </Sample>
+    <Sample>
+      <ConfigOptions>
+        <Option Key="object_creation_type_style" Value="explicit" />
+      </ConfigOptions>
+      <Before><![CDATA[string M() => new(' ', 1);]]></Before>
+      <After><![CDATA[string M() => new string(' ', 1);]]></After>
+    </Sample>
+    <Sample>
+      <ConfigOptions>
+        <Option Key="object_creation_type_style" Value="implicit_when_type_is_obvious" />
+      </ConfigOptions>
+      <Before><![CDATA[string F = new string(' ', 1);
+
+IEnumerable<string> M()
+{
+    yield return new string(' ', 1);
+}]]></Before>
+      <After><![CDATA[string F = new(' ', 1);
+
+IEnumerable<string> M()
+{
+    yield return new string(' ', 1);
+}]]></After>
     </Sample>
   </Samples>
   <ConfigOptions>
     <Option Key="object_creation_type_style" IsRequired="true" />
     <Option Key="use_var_instead_of_implicit_object_creation" />
+    <Option Key="use_collection_expression" />
   </ConfigOptions>
   <Links>
     <Link>
@@ -113,14 +142,14 @@ Analyzer metadata is stored in [Analyzers.xml](https://github.com/dotnet/roslyna
 /// <summary>RCS1250</summary>
 public static readonly DiagnosticDescriptor UseImplicitOrExplicitObjectCreation = DiagnosticDescriptorFactory.Create(
     id:                 DiagnosticIdentifiers.UseImplicitOrExplicitObjectCreation, 
-    title:              "Use implicit/explicit object creation.", 
-    messageFormat:      "Use {0} object creation.", 
+    title:              "Use implicit/explicit object creation", 
+    messageFormat:      "{0}", 
     category:           DiagnosticCategories.Roslynator, 
     defaultSeverity:    DiagnosticSeverity.Info, 
     isEnabledByDefault: false, 
     description:        null, 
     helpLinkUri:        DiagnosticIdentifiers.UseImplicitOrExplicitObjectCreation, 
-    customTags:         Array.Empty<string>());
+    customTags:         []);
 ```
 
 ```cs title="DiagnosticIdentifiers.Generated.cs"

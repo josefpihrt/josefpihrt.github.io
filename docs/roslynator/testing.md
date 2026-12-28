@@ -7,7 +7,10 @@
 ## NuGet Packages
 
 - [MSTest-based package](https://www.nuget.org/packages/Roslynator.Testing.CSharp.MSTest)
-- [Xunit-based package](https://www.nuget.org/packages/Roslynator.Testing.CSharp.Xunit)
+- [Xunit-based package](https://www.nuget.org/packages/Roslynator.Testing.CSharp.Xunit) (xUnit v2)
+- [Xunit v3-based package](https://www.nuget.org/packages/Roslynator.Testing.CSharp.XunitV3) (xUnit v3)
+
+The xUnit v3 package has the same API and namespace (`Roslynator.Testing.CSharp.Xunit`) as the xUnit v2 package. To move a test project to xUnit v3, replace the package reference.
 
 ## Unit Testing in Roslynator Repository
 

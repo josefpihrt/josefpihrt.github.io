@@ -60,11 +60,14 @@ Add a class deriving from `BaseCodeFixProvider`, or reuse an existing code fix p
 In test code, `[|` and `|]` mark the start and end of the selected text.
 :::
 
-## Update Changelog
+## Add Changelog Entry
 
-```markdown title="CHANGELOG.md"
+Add a new file to the [changelog_unreleased](https://github.com/dotnet/roslynator/tree/main/changelog_unreleased) folder. Do not edit `CHANGELOG.md` directly; it is updated during the release.
+
+```markdown title="changelog_unreleased/rcs1234-my-analyzer.md"
 ### Added
 
-- Add analyzer "ANALYZER_TITLE" ([ANALYZER_ID](https://josefpihrt.github.io/docs/roslynator/analyzers/ANALYZER_ID)) ([#PR_ID](https://github.com/dotnet/roslynator/pull/PR_ID))
-  - Add some description if necessary ...
+- Add analyzer "ANALYZER_TITLE" (ANALYZER_ID)
 ```
+
+Leave out the link to the pull request and links to the documentation of analyzers and refactorings. They are added automatically during the release. See the [README](https://github.com/dotnet/roslynator/blob/main/changelog_unreleased/README.md) for details.

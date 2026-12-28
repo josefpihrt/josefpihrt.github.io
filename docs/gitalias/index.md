@@ -57,6 +57,5 @@ Each alias is created according to several simple rules:
 3. **Parameters are sorted in alphabetical order.**
    - For example: `merge --no-commit --squash` is represented by `mncs`.
    - When the alias contains parameter that requires value to be specified by the user, that parameter is the last one.
-     - For example `log --oneline --max-count <MAX_COUNT>` is represented by `lomc`.
    - Parameter `--dry-run` is always the last one.
      - For example  `git clean --force --dry-run` is represented by `git nfdr`

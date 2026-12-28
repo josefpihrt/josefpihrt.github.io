@@ -10,10 +10,7 @@ sidebar_label: How to's
 Example: exclude directories whose names start with a dot (.) from the search.
 
 ```
-orang find --include-directory "^\." negative
-```
-```
-orang find -i "^\." e
+orang find --exclude "**/.*/**"
 ```
 
 ### How to pass option value that starts with dash (-)

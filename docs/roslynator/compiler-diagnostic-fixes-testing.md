@@ -13,6 +13,10 @@ Contributors implementing fixes in the roslynator repo should follow [How to Add
 ```
 dotnet add package roslynator.testing.csharp.xunit
 ```
+or (xUnit v3)
+```
+dotnet add package roslynator.testing.csharp.xunitv3
+```
 or
 ```
 dotnet add package roslynator.testing.csharp.mstest

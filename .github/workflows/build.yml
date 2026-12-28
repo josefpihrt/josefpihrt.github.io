@@ -17,7 +17,7 @@ env:
   RoslynatorCliRef: cli-v1.1.0
   DotMarkdownRef: v0.3.0
   OrangRef: fix/generator-net
-  SnippeticaRef: v2.0.2
+  SnippeticaRef: v2.1.0
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -37,21 +37,18 @@ jobs:
       run:
         working-directory: "src/Tools/MetadataGenerator"
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         with:
           repository: dotnet/roslynator
           ref: ${{ env.RoslynatorRef }}
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: |
-            8.0.x
-            9.0.x
-            10.0.x
+          dotnet-version: '10.0.x'
       - run: dotnet restore -p:NuGetAudit=false
       - run: dotnet build --no-restore
       - run: mkdir _build
       - run: dotnet "bin/Release/net10.0/Roslynator.MetadataGenerator.dll" "../.." "_build"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: roslynator
           path: src/Tools/MetadataGenerator/_build
@@ -62,21 +59,18 @@ jobs:
       run:
         working-directory: "src/CommandLine.DocumentationGenerator"
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         with:
           repository: dotnet/roslynator
           ref: ${{ env.RoslynatorCliRef }}
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: |
-            8.0.x
-            9.0.x
-            10.0.x
+          dotnet-version: '10.0.x'
       - run: dotnet restore -p:NuGetAudit=false
       - run: dotnet build --no-restore
       - run: mkdir "_build"
       - run: dotnet "bin/Release/net10.0/Roslynator.CommandLine.DocumentationGenerator.dll" "_build" "data" "help,migrate"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: roslynator_cli
           path: src/CommandLine.DocumentationGenerator/_build
@@ -87,16 +81,13 @@ jobs:
       run:
         working-directory: tools
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         with:
           repository: dotnet/roslynator
           ref: ${{ env.RoslynatorRef }}
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: |
-            8.0.x
-            9.0.x
-            10.0.x
+          dotnet-version: '10.0.x'
       - run: |
           dotnet restore generate_ref_docs.sln
           dotnet build --no-restore generate_ref_docs.sln
@@ -116,7 +107,7 @@ jobs:
           --ignored-common-parts content
           --max-derived-types 10
           --root-file-path "build/ref.md"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: roslynator_ref
           path: tools/build
@@ -127,20 +118,17 @@ jobs:
       run:
         working-directory: "src/Tools/ConfigurationFileGenerator"
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         with:
           repository: dotnet/roslynator
           ref: ${{ env.RoslynatorRef }}
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: |
-            8.0.x
-            9.0.x
-            10.0.x
+          dotnet-version: '10.0.x'
       - run: dotnet restore
       - run: dotnet build --no-restore
       - run: dotnet "bin/Release/net10.0/Roslynator.ConfigurationFileGenerator.dll" "../.." "configuration.md" "configuration.md"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: roslynator_configuration
           path: src/Tools/ConfigurationFileGenerator/configuration.md
@@ -151,7 +139,7 @@ jobs:
       run:
         working-directory: src/DocumentationGenerator
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         with:
           repository: josefpihrt/orang
           ref: ${{ env.OrangRef }}
@@ -159,7 +147,7 @@ jobs:
       - run: dotnet build --no-restore
       - run: mkdir "_build"
       - run: dotnet "bin/Release/net8.0/Orang.DocumentationGenerator.dll" "_build" "data"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: orang_cli
           path: src/DocumentationGenerator/_build
@@ -167,7 +155,7 @@ jobs:
   build_orang_ref:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         with:
           repository: josefpihrt/orang
           ref: ${{ env.OrangRef }}
@@ -187,7 +175,7 @@ jobs:
           --ignored-common-parts content
           --max-derived-types 10
           --root-file-path "_build/ref.md"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: orang_ref
           path: _build
@@ -195,7 +183,7 @@ jobs:
   build_dotmarkdown:
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         with:
           repository: josefpihrt/dotmarkdown
           ref: ${{ env.DotMarkdownRef }}
@@ -216,7 +204,7 @@ jobs:
           --max-derived-types 10
           --root-file-path "_build/ref.md"
         
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dotmarkdown
           path: _build
@@ -224,19 +212,21 @@ jobs:
   build_snippetica:
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         with:
           repository: josefpihrt/snippetica
           ref: ${{ env.SnippeticaRef }}
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '6.0.x'
+          dotnet-version: '10.0.x'
       - run: |
           dotnet restore src/Snippetica.CodeGeneration.DocumentationGenerator/DocumentationGenerator.csproj
           dotnet build src/Snippetica.CodeGeneration.DocumentationGenerator/DocumentationGenerator.csproj --no-restore
-      - run: "src/Snippetica.CodeGeneration.DocumentationGenerator/bin/Release/net6.0/Snippetica.CodeGeneration.DocumentationGenerator src _build src/Snippetica.CodeGeneration.Metadata/Data"
+      - run: "src/Snippetica.CodeGeneration.DocumentationGenerator/bin/Release/net8.0/Snippetica.CodeGeneration.DocumentationGenerator src _build src/Snippetica.CodeGeneration.Metadata/Data"
         name: Generate documentation
-      - uses: actions/upload-artifact@v4
+        env:
+          DOTNET_ROLL_FORWARD: Major
+      - uses: actions/upload-artifact@v7
         with:
           name: snippetica
           path: _build
@@ -254,7 +244,7 @@ jobs:
     ]
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - run: dotnet tool install -g GitVersion.Tool --version 5.11.1
@@ -268,53 +258,53 @@ jobs:
           echo "version=${version}" >> $GITHUB_OUTPUT
       - run: >
           sed -i 's/"version": "1.0.0"/"version": "${{ steps.version.outputs.version }}"/' package.json
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         name: "Download Roslynator metadata documentation"
         with:
           name: roslynator
           path: docs/roslynator
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         name: "Download Roslynator CLI documentation"
         with:
           name: roslynator_cli
           path: docs/roslynator
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         name: "Download Roslynator reference documentation"
         with:
           name: roslynator_ref
           path: docs/roslynator
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         name: "Download Roslynator configuration"
         with:
           name: roslynator_configuration
           path: docs/roslynator
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         name: "Download Orang CLI documentation"
         with:
           name: orang_cli
           path: docs/orang
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         name: "Download Orang reference documentation"
         with:
           name: orang_ref
           path: docs/orang
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         name: "Download DotMarkdown documentation"
         with:
           name: dotmarkdown
           path: docs/dotmarkdown
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         name: "Download Snippetica documentation"
         with:
           name: snippetica
           path: docs/snippetica
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         with:
           repository: josefpihrt/wordb
           path: _wordb
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '6.0.x'
+          dotnet-version: '10.0.x'
       - run: dotnet tool install -g orang.dotnet.cli --version 0.6.0-beta
       - run: >
           orang spellcheck docs --dry-run --min-word-length 4
@@ -328,11 +318,13 @@ jobs:
           --exclude
           dotmarkdown/ref/**/LanguageIdentifiers/**
           snippetica/snippets/vs*/html.md
-      - run: npm install
+        env:
+          DOTNET_ROLL_FORWARD: Major
+      - run: npm ci
       - run: npm run build
         env:
           NODE_OPTIONS: "--max_old_space_size=4096"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: docusaurus
           path: build
@@ -350,16 +342,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: docusaurus
           path: docusaurus
       - name: Configure Pages
-        uses: actions/configure-pages@v4
+        uses: actions/configure-pages@v6
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docusaurus
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
