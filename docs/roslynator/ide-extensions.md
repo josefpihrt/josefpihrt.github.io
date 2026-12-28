@@ -7,15 +7,15 @@ Starting with Roslynator **5.0**, analyzers are no longer bundled in IDE extensi
 - Extension: [Roslynator 2026](https://marketplace.visualstudio.com/items?itemName=josefpihrt.Roslynator2026)
 - Installs on Visual Studio 2022 17.14+ and Visual Studio 2026 (API `[17.14,)`)
 - **Included:** refactorings and compiler diagnostic code fixes
-- **Not included:** analyzers (use [Roslynator.Analyzers](https://www.nuget.org/packages/roslynator.analyzers) NuGet package)
+- **Not included:** analyzers (use [NuGet packages](#nuget-packages) `Roslynator.Analyzers` and `Roslynator.Formatting.Analyzers`)
 
-[Roslynator 2022](https://marketplace.visualstudio.com/items?itemName=josefpihrt.Roslynator2022) remains available as the last 4.x release.
+[Roslynator 2022](https://marketplace.visualstudio.com/items?itemName=josefpihrt.Roslynator2022) remains available as the last 4.x release. It bundled both analyzer packages, so you need to reference both of them to get the same analyzers after migrating. Most formatting analyzers are disabled by default and have to be [enabled in `.editorconfig`](configuration).
 
 ## Visual Studio Code
 
 - Extension: [Roslynator](https://marketplace.visualstudio.com/items?itemName=josefpihrt-vscode.roslynator) / [Open VSX](https://open-vsx.org/extension/josefpihrt-vscode/roslynator)
 - **Included:** refactorings and compiler diagnostic code fixes
-- **Not included:** analyzers (use NuGet packages)
+- **Not included:** analyzers (use [NuGet packages](#nuget-packages) `Roslynator.Analyzers` and `Roslynator.Formatting.Analyzers`)
 
 ### Prerequisites
 
