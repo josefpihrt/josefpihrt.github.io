@@ -31,6 +31,7 @@ const sidebars = {
         'roslynator/how-to-suppress-diagnostic',
         'roslynator/how-to-fix-all-diagnostics',
         'roslynator/how-to-remove-unused-code',
+        'roslynator/how-to-spellcheck-project',
         'roslynator/how-to-update-documentation',
         'roslynator/how-to-generate-net-api-docs',
       ],

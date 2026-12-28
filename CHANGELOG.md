@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Document package `Roslynator.Testing.CSharp.XunitV3`
+- Add page "How to Spellcheck a Project"
 
 ### Changed
 
