@@ -49,7 +49,7 @@ dotnet_diagnostic.RCS1078.severity = suggestion
 roslynator rules configure PATH_TO_SOLUTION --mode all
 ```
 
-If there is no `.editorconfig` in the repository, it is created in its root directory.
+If there is no `.editorconfig` yet, add `--config-file .editorconfig` to create it in the current directory.
 
 2) Review the enabled rules in `.editorconfig` and set the ones you do not want to `none`
 
@@ -68,6 +68,16 @@ The `fix` command fixes diagnostics of all enabled rules, not only of the ones t
 :::
 
 To proceed in smaller steps, omit `--mode all` and enable other rules later.
+
+## Which File Is Changed
+
+The command changes `.editorconfig` that applies to all analyzed files. It does not matter in which directory you run the command. A file that applies only to some of them, for example `tests/.editorconfig`, is not considered.
+
+If there is no such file, or if there are more of them, use `--config-file` to specify the path. The file is created if it does not exist.
+
+```
+roslynator rules configure PATH_TO_SOLUTION --config-file src/.editorconfig
+```
 
 ## Rules That Were Not Enabled
 
