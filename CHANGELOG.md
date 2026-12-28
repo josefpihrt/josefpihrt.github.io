@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Add redirects from the original pages of Roslynator CLI commands `find-symbol`, `list-symbols` and `rename-symbol`
+- Add page "How to Configure Rules"
 
 ### Changed
 
