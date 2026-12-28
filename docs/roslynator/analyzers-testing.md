@@ -13,6 +13,10 @@ Contributors in the roslynator repo should use in-repo test patterns — see [co
 ```
 dotnet add package roslynator.testing.csharp.xunit
 ```
+or (xUnit v3)
+```
+dotnet add package roslynator.testing.csharp.xunitv3
+```
 or
 ```
 dotnet add package roslynator.testing.csharp.mstest

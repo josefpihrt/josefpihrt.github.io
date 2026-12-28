@@ -64,12 +64,14 @@ Use `AbstractCSharpCompilerDiagnosticFixVerifier` from the in-repo test framewor
 Compiler fix tests do not use `[|` and `|]` span markers — the compiler diagnostic location is implicit.
 :::
 
-## Update Changelog
+## Add Changelog Entry
 
-File: `CHANGELOG.md` at the repository root.
+Add a new file to the [changelog_unreleased](https://github.com/dotnet/roslynator/tree/main/changelog_unreleased) folder. Do not edit `CHANGELOG.md` directly; it is updated during the release.
 
-```markdown title="CHANGELOG.md"
+```markdown title="changelog_unreleased/cs1234-my-code-fix.md"
 ### Added
 
-- Add code fix "FIX_TITLE" for CS#### ([#PR_ID](https://github.com/dotnet/roslynator/pull/PR_ID))
+- Add code fix "FIX_TITLE" for CS####
 ```
+
+Leave out the link to the pull request. It is added automatically during the release. See the [README](https://github.com/dotnet/roslynator/blob/main/changelog_unreleased/README.md) for details.

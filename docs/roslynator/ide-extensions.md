@@ -1,6 +1,6 @@
 # IDE Extensions
 
-Starting with Roslynator **5.0**, analyzers are no longer bundled in IDE extensions. Use [Roslynator NuGet packages](https://www.nuget.org/profiles/josefpihrt) for diagnostics in the editor and `dotnet build`.
+Starting with Roslynator **5.0**, analyzers are no longer bundled in IDE extensions. Use [Roslynator NuGet packages](https://www.nuget.org/profiles/jpihrt) for diagnostics in the editor and `dotnet build`.
 
 ## Visual Studio
 

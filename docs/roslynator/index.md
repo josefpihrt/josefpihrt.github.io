@@ -13,7 +13,7 @@ Analyzers are not included in Roslynator IDE extensions. Use Roslynator NuGet pa
     - Requires legacy OmniSharp (`dotnet.server.useOmnisharp`: `true`). With C# Dev Kit, use NuGet packages instead.
   - [Open VSX](https://open-vsx.org/extension/josefpihrt-vscode/roslynator)
 - See [IDE extensions](ide-extensions) for details on what each extension includes.
-- [NuGet packages](#nuget-packages) that contain a collection of analyzers
+- [NuGet packages](ide-extensions#nuget-packages) that contain a collection of analyzers
   - [Roslynator.Analyzers](https://www.nuget.org/packages/Roslynator.Analyzers)
   - [Roslynator.CodeAnalysis.Analyzers](https://www.nuget.org/packages/Roslynator.CodeAnalysis.Analyzers)
   - [Roslynator.Formatting.Analyzers](https://www.nuget.org/packages/Roslynator.Formatting.Analyzers)
@@ -57,7 +57,7 @@ See the [CLI documentation](cli).
 ## Testing Framework
 
 - Use the testing framework to unit-test analyzers, refactorings, and code fixes.
-- The framework is available as a NuGet [package](https://www.nuget.org/packages/Roslynator.Testing.CSharp.Xunit). &ensp;[![NuGet](https://img.shields.io/nuget/v/Roslynator.Testing.CSharp.Xunit.svg)](https://www.nuget.org/packages/Roslynator.Testing.CSharp.Xunit)
+- The framework is available as NuGet packages for [xUnit v2](https://www.nuget.org/packages/Roslynator.Testing.CSharp.Xunit), [xUnit v3](https://www.nuget.org/packages/Roslynator.Testing.CSharp.XunitV3) and [MSTest](https://www.nuget.org/packages/Roslynator.Testing.CSharp.MSTest).
 - Examples in the Roslynator repo:
   - Analyzer tests: [Analyzers.Tests](https://github.com/dotnet/roslynator/tree/main/src/Tests/Analyzers.Tests), [CodeAnalysis.Analyzers.Tests](https://github.com/dotnet/roslynator/tree/main/src/Tests/CodeAnalysis.Analyzers.Tests), and [Formatting.Analyzers.Tests](https://github.com/dotnet/roslynator/tree/main/src/Tests/Formatting.Analyzers.Tests)
   - Refactoring tests: [Refactorings.Tests](https://github.com/dotnet/roslynator/tree/main/src/Tests/Refactorings.Tests)

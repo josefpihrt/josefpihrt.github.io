@@ -48,7 +48,7 @@ function Feature({title, imageUrl, relativeUrl, description}: FeatureItem) {
     <div className={clsx('col col--4')}>
       <div className="text--center">
        <Link to={`docs/${relativeUrl}`}>
-          <img src={imageUrl} className={styles.featureImg} />
+          <img src={imageUrl} alt={title} className={styles.featureImg} />
         </Link> 
       </div>
       <div className="text--center padding-horiz--md">

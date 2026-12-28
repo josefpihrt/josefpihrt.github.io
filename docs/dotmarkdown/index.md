@@ -114,8 +114,8 @@ Console.WriteLine(document.ToString());
 
 ## Links
 
-- [Mastering Markdown](http://guides.github.com/features/mastering-markdown/)
-- [Markdown Cheatsheet](http://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)
+- [Mastering Markdown](https://guides.github.com/features/mastering-markdown/)
+- [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)
 - [Markdown Guide](https://www.markdownguide.org)
-- [Daring Fireball: Markdown Syntax Documentation](http://daringfireball.net/projects/markdown/syntax)
-- [CommonMark Spec](http://spec.commonmark.org)
+- [Daring Fireball: Markdown Syntax Documentation](https://daringfireball.net/projects/markdown/syntax)
+- [CommonMark Spec](https://spec.commonmark.org)

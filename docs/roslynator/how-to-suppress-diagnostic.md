@@ -11,10 +11,10 @@ using System.Diagnostics.CodeAnalysis;
 
 class C
 {
-    [SuppressMessage("Readability", "RCS1008", Justification = "<Pending>")]
+    [SuppressMessage("Readability", "RCS1264", Justification = "<Pending>")]
     void M()
     {
-        var x = Foo(); // no RCS1008 here
+        var x = Foo(); // no RCS1264 here
     }
 }
 ```
@@ -22,13 +22,13 @@ class C
 ```csharp
 using System.Diagnostics.CodeAnalysis;
 
-[assembly: SuppressMessage("Readability", "RCS1008", Justification = "<Pending>", Scope = "member", Target = "~M:C.M")]
+[assembly: SuppressMessage("Readability", "RCS1264", Justification = "<Pending>", Scope = "member", Target = "~M:C.M")]
 
 class C
 {
     void M()
     {
-        var x = Foo(); // no RCS1008 here
+        var x = Foo(); // no RCS1264 here
     }
 }
 ```
@@ -42,9 +42,9 @@ class C
 {
     void M()
     {
-#pragma warning disable RCS1008
-        var x = Foo(); // no RCS1008 here
-#pragma warning restore RCS1008
+#pragma warning disable RCS1264
+        var x = Foo(); // no RCS1264 here
+#pragma warning restore RCS1264
     }
 }
 ```
@@ -54,7 +54,7 @@ class C
 ```csharp
 using System.Diagnostics.CodeAnalysis;
 
-[assembly: SuppressMessage("Readability", "RCS1008", Justification = "<Pending>", Scope = "NamespaceAndDescendants", Target = "N1.N2")]
+[assembly: SuppressMessage("Readability", "RCS1264", Justification = "<Pending>", Scope = "NamespaceAndDescendants", Target = "N1.N2")]
 
 namespace N1.N2
 {
@@ -62,7 +62,7 @@ namespace N1.N2
     {
         void M()
         {
-            var x = Foo(); // no RCS1008 here
+            var x = Foo(); // no RCS1264 here
         }
     }
 }

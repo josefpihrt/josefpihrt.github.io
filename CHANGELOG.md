@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Document package `Roslynator.Testing.CSharp.XunitV3`
+
+### Changed
+
+- Update Snippetica to `2.1.0`
+- Update contributor guides to use `changelog_unreleased` folder
+- Replace obsolete analyzer and deprecated Orang option in examples
+- Update site description
+
+### Removed
+
+- Remove 'GH Joe'
+
 ## [0.4.37] - 2026-12-26
 
 ### Changed
