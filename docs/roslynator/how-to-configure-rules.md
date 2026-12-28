@@ -16,7 +16,13 @@ dotnet tool install -g roslynator.dotnet.cli
 
 3) Restore NuGet packages with `dotnet restore`
 
-4) Commit your changes so you can review what the commands change
+4) If you do not have `.editorconfig` yet, create it in the root directory of your code
+
+```
+dotnet new editorconfig --empty
+```
+
+5) Commit your changes so you can review what the commands change
 
 ## Project with an Established Code Style
 
@@ -49,8 +55,6 @@ dotnet_diagnostic.RCS1078.severity = suggestion
 roslynator rules configure PATH_TO_SOLUTION --mode all
 ```
 
-If there is no `.editorconfig` yet, add `--config-file .editorconfig` to create it in the current directory.
-
 2) Review the enabled rules in `.editorconfig` and set the ones you do not want to `none`
 
 ```editorconfig
@@ -73,7 +77,7 @@ To proceed in smaller steps, omit `--mode all` and enable other rules later.
 
 The command changes `.editorconfig` that applies to all analyzed files. It does not matter in which directory you run the command. A file that applies only to some of them, for example `tests/.editorconfig`, is not considered.
 
-If there is no such file, or if there are more of them, use `--config-file` to specify the path. The file is created if it does not exist.
+If there are more such files, use `--config-file` to specify which one should be changed. The file has to exist.
 
 ```
 roslynator rules configure PATH_TO_SOLUTION --config-file src/.editorconfig
