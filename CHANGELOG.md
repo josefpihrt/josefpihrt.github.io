@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.39] - 2027-01-02
+
 ### Added
 
 - Add redirects from the original pages of Roslynator CLI commands `find-symbol`, `list-symbols` and `rename-symbol`
@@ -17,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Update Roslynator to `5.2.0`
 - Update Roslynator CLI to `2.0.0`
 - Use the new names of Roslynator CLI commands: `symbol find`, `symbol list` and `symbol rename`
+- Use command `symbol remove` in page "How to Remove Unused Code" and do not remove public types
+- Describe that command `generate-doc` requires an empty output directory
 
 ## [0.4.38] - 2026-12-28
 

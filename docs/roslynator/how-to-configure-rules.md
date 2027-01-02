@@ -32,7 +32,7 @@ dotnet new editorconfig --empty
 roslynator rules audit PATH_TO_SOLUTION --fix
 ```
 
-2) Enable rules that your code already complies with
+2) Enable rules that your code already complies with, with [rules configure](cli/commands/rules-configure) command
 
 ```
 roslynator rules configure PATH_TO_SOLUTION
@@ -71,7 +71,7 @@ roslynator fix PATH_TO_SOLUTION
 The `fix` command fixes diagnostics of all enabled rules, not only of the ones that were just added. It can also remove unused code. Review the changes before you commit them.
 :::
 
-To proceed in smaller steps, omit `--mode all` and enable other rules later.
+To proceed in smaller steps, use `--max-diagnostics` instead of `--mode all`. It enables only rules that report a limited number of diagnostics in your code.
 
 ## Which File Is Changed
 
