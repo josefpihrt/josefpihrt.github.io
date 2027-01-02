@@ -30,4 +30,6 @@ roslynator generate-doc MY_SOLUTION.sln `
  --root-file-path "build/ref.md"
 ```
 
+Since Roslynator CLI `2.0.0`, the command fails if the output directory is not empty. Delete its content before running the command or use option `--no-delete` to keep existing files.
+
 See the actual [script](https://github.com/dotnet/roslynator/blob/main/tools/generate_ref_docs.ps1).

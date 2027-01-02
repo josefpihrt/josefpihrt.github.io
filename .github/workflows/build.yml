@@ -13,8 +13,8 @@ env:
   WarningsNotAsErrors: 1573,1591
   RunCodeAnalysis: false
 
-  RoslynatorRef: v5.1.1
-  RoslynatorCliRef: cli-v1.1.0
+  RoslynatorRef: v5.2.0
+  RoslynatorCliRef: cli-v2.0.0
   DotMarkdownRef: v0.3.0
   OrangRef: fix/generator-net
   SnippeticaRef: v2.1.0
@@ -69,7 +69,7 @@ jobs:
       - run: dotnet restore -p:NuGetAudit=false
       - run: dotnet build --no-restore
       - run: mkdir "_build"
-      - run: dotnet "bin/Release/net10.0/Roslynator.CommandLine.DocumentationGenerator.dll" "_build" "data" "help,migrate"
+      - run: dotnet "bin/Release/net10.0/Roslynator.CommandLine.DocumentationGenerator.dll" "_build" "data" "help"
       - uses: actions/upload-artifact@v7
         with:
           name: roslynator_cli
